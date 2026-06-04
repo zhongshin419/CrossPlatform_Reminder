@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跨平台智慧行程提醒系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    
+    <script src="components/AuthView.js"></script>
+    <script src="components/CalendarView.js"></script>
+    <script src="components/ScheduleView.js"></script>
+</head>
+<body class="theme-bg font-sans antialiased text-slate-800">
+
+    <div id="app" class="app-container flex flex-col justify-between overflow-y-auto shadow-2xl bg-white min-h-screen max-w-md mx-auto">
+        
+        <auth-view v-if="!isLoggedIn" 
+                   v-model:is-register-mode="isRegisterMode"
+                   v-model:email="email"
+                   v-model:password="password"
+                   @login="handleLogin"
+                   @register="handleRegister">
+        </auth-view>
+
+        <div v-else class="flex-1 flex flex-col justify-between">
+            <div>
+                <header class="app-header text-white px-6 pt-6 pb-8 shadow-lg">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="truncate mr-2">
+                            <p class="text-blue-100 text-xs tracking-wide block truncate">歡迎回來 👋</p>
+                            <h1 class="text-base font-bold tracking-tight truncate">{{ currentUser.email }}</h1>
+                        </div>
+                        <button @click="handleLogout" class="text-xs px-3 py-1.5 rounded-full bg-white/10 border border-white/20 shrink-0">
+                            登出
+                        </button>
+                    </div>
+                    <div class="summary-card mt-4 border rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs text-blue-200">雲端資料庫安全同步中</p>
+                            <p class="text-lg font-semibold mt-1">{{ schedules.length }} 個待辦行程事項</p>
+                        </div>
+                        <span class="status-badge text-slate-900 text-xs font-extrabold px-3 py-1.5 rounded-full shadow-md">ON TIME</span>
+                    </div>
+                </header>
+
+                <calendar-view :current-year="currentYear"
+                               :current-month="currentMonth"
+                               :calendar-blanks="calendarBlanks"
+                               :calendar-days="calendarDays"
+                               :calendar-next-blanks="calendarNextBlanks"
+                               @prev-month="prevMonth"
+                               @next-month="nextMonth"
+                               @select-day="selectCalendarDay"
+                               @connect-third-party="connectThirdParty">
+                </calendar-view>
+
+                <schedule-view :schedules="schedules"
+                               v-model:new-title="newTitle"
+                               v-model:new-time="newTime"
+                               @fetch-schedules="fetchSchedules"
+                               @add-schedule="addSchedule">
+                </schedule-view>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

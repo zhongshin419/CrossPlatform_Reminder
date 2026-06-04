@@ -1,0 +1,97 @@
+/* 全域背景色彩 */
+.theme-bg {
+    background-color: #f1f5f9;
+}
+
+/* 主 App 容器外觀（模擬手機版型） */
+.app-container {
+    max-width: 28rem;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 100vh;
+    background-color: #ffffff;
+}
+
+/* 登入頁 Logo */
+.login-logo {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: white;
+    border-radius: 1.5rem;
+    width: 5rem;
+    height: 5rem;
+}
+
+/* 輸入框的聚焦與圓角設定 */
+.input-field {
+    border-radius: 1rem;
+}
+.input-field:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+/* 主題大按鈕 */
+.btn-primary {
+    background: linear-gradient(to right, #2563eb, #4f46e5);
+    color: white;
+    border-radius: 1rem;
+}
+.btn-primary:hover {
+    background: linear-gradient(to right, #1d4ed8, #4338ca);
+}
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* 登入後的主網頁頂部 */
+.app-header {
+    background: linear-gradient(to right, #2563eb, #4f46e5);
+    border-bottom-left-radius: 2.5rem;
+    border-bottom-right-radius: 2.5rem;
+}
+
+/* 登出按鈕 */
+.btn-logout {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 頂部摘要卡片 */
+.summary-card {
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 修正後的 ON TIME 標籤閃爍動畫 */
+.status-badge {
+    background-color: #34d399;
+    animation: pulse-animation 2s infinite;
+}
+
+/* 行程卡片的外觀與左側藍條 */
+.schedule-card {
+    border-color: #f8fafc;
+    border-left-width: 4px;
+    border-left-color: #3b82f6;
+}
+.schedule-card:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* 行程卡片小圖標 */
+.card-icon {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+/* 新增行程表單區塊容器 */
+.form-container {
+    background-color: #f8fafc;
+}
+
+/* 閃爍動畫定義 */
+@keyframes pulse-animation {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .6; }
+}
